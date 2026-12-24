@@ -1,0 +1,147 @@
+# Numerical checks for shuffled Bell pairs
+
+These tests compare direct density matrices, compressed spin blocks and the
+limiting integrals in the [analysis](../science/README.md). At $`p=0`$, the
+entropy gain gives the distillable ebits per batch. For $`p>0`$, logarithmic
+negativity gives an upper bound. The filter reports its acceptance probability
+and the Bell fidelity conditional on acceptance.
+
+## Reproduce the checks
+
+Use Python 3.10 or newer. From the repository root in a fresh environment, run
+
+```sh
+python -m pip install -r verification/requirements.txt
+python -B verification/check.py
+```
+
+A successful run ends with `All checks passed.` Each failed check returns
+a nonzero exit status. The calculations are deterministic. The reference run
+took about five seconds with Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0.
+[The driver](check.py) requests a single BLAS thread.
+
+## Direct tensors against spin blocks
+
+For $`1\le n\le5`$, [finite.py](finite.py) forms the tensor power of the
+two-qubit state and averages every permutation of Bob's qubits. It transposes
+Bob's indices and diagonalizes the two total-weight parity sectors. With
+phase noise alone it also computes the entropy increase from pinching
+Alice's weight.
+
+The second calculation builds the [spin coefficients](../science/basis.md)
+with integer alternating sums in `_ladders`. It keeps spin multiplicities
+inside the subnormalized blocks. For replacement probability $`p`$ it
+convolves two binomial counts with bit-change probability $`p/2`$. There
+is no cutoff on the degree or the displacement in these finite calculations.
+
+The two approaches agree to absolute tolerance $`10^{-10}`$ on both parity
+traces, both parity norms and the phase-only entropy gain. Two reference
+values at $`n=4`$ are
+
+| Observable | $`q`$ | $`p`$ | Value |
+| --- | ---: | ---: | ---: |
+| Entropy gain | 0.5 | 0 | 0.3043623299 |
+| Logarithmic negativity | 0.7 | 0.17 | 0.7154006128 |
+
+The filter check uses a second construction of adjacent levels. On each
+weight subspace the direct calculation takes the singular value decomposition
+of the computational raising operator. Paired singular vectors identify the
+two ends of each step. A squared singular value $`j(j+1)-m(m+1)`$ identifies
+its spin. This gives direct checks of both pooled filter outputs at
+$`q=0.7,\ p=0.17`$ to the same tolerance.
+
+## Phase noise alone
+
+[limits.py](limits.py) integrates the density of $`A`$ and its conditional
+angular entropy using exponentially scaled Bessel functions. An independent
+96-point Gauss–Laguerre rule on each squared radius computes the same constant
+from the radial mutual information. The two values agree within $`10^{-10}`$,
+and both measures integrate to one within that tolerance.
+
+| $`q`$ | $`C(q)`$ in ebits per batch |
+| ---: | ---: |
+| 0.25 | 0.0904520597 |
+| 0.50 | 0.3744539304 |
+| 0.75 | 0.9588552082 |
+| 0.90 | 1.7236345994 |
+
+At $`q=1/2`$ the finite values approach the angular integral from below
+on the sampled sizes.
+
+| $`n`$ | $`D_n(1/2,0)`$ | Gap to $`C(1/2)`$ |
+| ---: | ---: | ---: |
+| 8 | 0.336926853 | 0.037527078 |
+| 16 | 0.354940129 | 0.019513801 |
+| 32 | 0.364472177 | 0.009981753 |
+| 64 | 0.369399915 | 0.005054015 |
+
+## Two parity sectors in the critical window
+
+Set $`B=\lambda/2`$ and $`g_d(t)=e^{-t}I_d(t)`$. The normalized kernel is
+
+```math
+K_{uv}=\frac{g_{u-v}(A)g_{u+v}(B)}{g_0(A)}.
+```
+
+Even total weight gives integer indices. Odd total weight gives indices
+in $`\mathbb Z+1/2`$. The test uses symmetric sections $`|u|,|v|\le32`$
+and checks each parity separately. For $`P_\pm(t)=(1\pm e^{-2t})/2`$ and
+$`M=\max(A,B)`$, the respective predictions are
+
+```math
+\begin{aligned}
+\mathrm{Tr} K_\pm &= P_\pm(B),\\
+\|K_\pm\|_1 &= P_\pm(M)
+\max\{1,g_0(B)/g_0(A)\}.
+\end{aligned}
+```
+
+The plus sign denotes even weight. At $`A=2,\ B=1/2`$ the norms are
+1.064557186 and 1.026262488. The sections agree with both formulas to
+$`10^{-12}`$ on all seven tested parameter pairs. The script also checks
+positivity after reflecting columns when $`A>B`$ and without reflection
+when $`A\le B`$.
+
+For $`p=\lambda/n`$, the finite calculation verifies the exact parity
+traces $`[1\pm(1-p)^n]/2`$. It compares the norms with two separate
+quadratures, then checks their sum against the integrated excess over one.
+The table gives the base-two logarithm of the combined norm at $`q=1/2`$.
+
+| $`\lambda`$ | $`n=8`$ | $`n=16`$ | $`n=32`$ | Limit |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 0.386727 | 0.471692 | 0.516999 | 0.560406 |
+| 2 | 0.079090 | 0.155957 | 0.202769 | 0.252169 |
+| 4 | 0.000000 | 0.006926 | 0.022357 | 0.052360 |
+
+## Matched adjacent levels
+
+With $`q=1/2,\ \lambda=2`$, each party accepts adjacent levels starting
+at $`m`$ when the corresponding squared radius lies in $`[1,4]`$. Alice
+uses $`x=2(j^2-m^2)/n`$ and Bob uses $`y=2(k^2-m^2)/n`$. They keep matching
+intervals. Each local Kraus factor is $`1/\sqrt2`$, so the joint success
+probability includes the factor $`1/4`$. Fidelity is evaluated after pooling
+all accepted two-qubit states. The limiting row comes from integrating over
+both radii with Gauss–Legendre quadrature at orders 32 and 64.
+
+| $`n`$ | Acceptance | Bell fidelity |
+| ---: | ---: | ---: |
+| 8 | 0.034913 | 0.556086 |
+| 16 | 0.040756 | 0.581420 |
+| 24 | 0.038168 | 0.596392 |
+| 31 | 0.033345 | 0.604320 |
+| 32 | 0.036879 | 0.600998 |
+| Limit | 0.049906 | 0.602823 |
+
+## Scope
+
+The finite-size comparisons check trends at selected sizes. For example,
+at $`n=32`$ the allowed absolute deviation from the limit is 0.025 for
+each parity norm, 0.02 for acceptance and 0.01 for fidelity. These are
+regression thresholds. They give no general bound on the convergence rate.
+The acceptance probabilities can fluctuate as spin levels enter the window.
+
+Full tensors grow exponentially and the positive-noise spin calculation
+stores $`O(n^5)`$ entries. The default sizes keep both computations small.
+The numerical checks use floating-point arithmetic. The [proofs](../science/README.md)
+supply the limiting claims. The tests do not estimate an optimal two-way
+yield at positive replacement noise.
