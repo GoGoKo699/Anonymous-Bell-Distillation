@@ -14,7 +14,7 @@ The relevant distinction is between mixing caused by lost labels alone and a mix
 * [Rains, Theorem 6.2](https://arxiv.org/pdf/quant-ph/0008047) gives the PPT distillation formula for maximally correlated states. [Devetak and Winter, Theorem 10](https://arxiv.org/pdf/quant-ph/0306078) give the one-way hashing inequality. We show why the latter plus a separable comparison suffice for the flagged blocks at zero replacement. The entropy evaluation in growing dimension requires an additional estimate.
 * [Vidal and Werner, Proposition 7](https://arxiv.org/pdf/quant-ph/0102117) bound distillable entanglement by logarithmic negativity. Our calculation evaluates the bound by retaining both total-weight parities. It does not assert equality with distillable entanglement at positive replacement mean.
 * [Bennett et al., Sections 3.2.1 and 3.2.4](https://arxiv.org/pdf/quant-ph/9604024) develop the recurrence and hashing methods. The task here is to extract qubits that meet the fidelity condition with nonvanishing probability after shuffling. The measured spin and interval labels are generated locally.
-* [NIST DLMF `10.40](https://dlmf.nist.gov/10.40) supplies the large-argument Bessel expansions. The complex Hermite expansion, radial normalization, limiting operator and control of the tails are derived in the [scientific account](../science/README.md).
+* [NIST DLMF §10.40](https://dlmf.nist.gov/10.40) supplies the large-argument Bessel expansions. The complex Hermite expansion, radial normalization, limiting operator and control of the tails are derived in the [scientific account](../science/README.md).
 
 ## Nearby models
 
