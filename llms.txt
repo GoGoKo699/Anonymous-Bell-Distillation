@@ -13,6 +13,11 @@
 - [Recovery](science/recovery.md) gives the two-level filter, acceptance, fidelity, rate accounting and both sequence criteria.
 - [Endpoint estimates](science/rates.md) proves continuity at zero mean and the ordered large-mean exponent.
 
+## With a clean-slot budget
+
+- [Polarized-spin recovery](science/polarized.md) derives the limiting two-level state at fixed local noise, shows why balancing matters and charges all failed projections.
+- [Shuffled Qubit Purity Threshold](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/unflagged.md) proves the matching arbitrary-encoder converse with all spin information available to Bob.
+
 ## Study or reproduce
 
 - [Learning](learning/README.md) connects Watrous to the proof through [30 questions](learning/MILESTONES.md).

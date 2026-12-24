@@ -145,3 +145,48 @@ stores $`O(n^5)`$ entries. The default sizes keep both computations small.
 The numerical checks use floating-point arithmetic. The [proofs](../science/README.md)
 supply the limiting claims. The tests do not estimate an optimal two-way
 yield at positive replacement noise.
+
+## Polarized inputs
+
+The [encoded experiment](../science/polarized.md) uses phase flips with probability $`1/8`$ and unflagged replacement with probability $`1/5`$. These checks are separate from the unencoded driver above. With the same environment, run
+
+```sh
+python -B verification/direct_check.py
+python -B verification/finite_check.py
+python -B verification/audit.py
+```
+
+### Direct matrices and integer moments
+
+[direct_check.py](direct_check.py) prepares a Bell state on the two top levels of spin $`j`$ using $`2j`$ symmetric qubits and pairs the other sites into singlets. In the basis with axes $`(y,z,x)`$, the physical phase flip acts as the local $`Y`$. The script applies the one-site noise to the full density matrix. It finds each output spin $`\ell`$ by taking the kernel of the raising operator in magnetic sector $`\ell`$, then lowers those vectors once. Summing over multiplicity makes the resulting observable invariant under the shuffle.
+
+For even $`n`$ from 2 to 8 this checks all 30 positive input and output spin pairs. Each unnormalized four-by-four matrix must agree with [finite_check.py](finite_check.py) to absolute tolerance $`10^{-13}`$. Spin zero always fails. The two calculations use independent constructions of the noisy output.
+
+The latter script needs only the Python standard library. For Haar rotations write the first row as $`(z,w)`$ with independent uniform phases and $`|z|^2=v`$ uniform on $`[0,1]`$. Multiplying the one-wire dual by ten replaces this row by
+
+```math
+Z=8z+2\bar z,\qquad W=7w+\bar w .
+```
+
+For input degree $`M=2j`$ and $`q=(n-M)/2`$, multiply the degree-$`M`$ symmetric power by $`(|Z|^2+|W|^2)^q`$. This accounts for the singlets. Pair the reversed entries with conjugated output rotation entries in degree $`2\ell`$. Select equal Fourier powers in each phase. The remaining moments are
+
+```math
+\int_0^1 v^X(1-v)^Y\,dv
+=\frac{X!Y!}{(X+Y+1)!}.
+```
+
+Integer sums accumulate the numerators. Final normalization includes $`(2\ell+1)/(2\cdot10^n)`$ and the square roots from the two single-down levels. The six returned entries are the four populations followed by the $`00,11`$ and $`01,10`$ coherences. The printed scaled determinant divides the middle partial transpose minor by the squared $`00`$ population. Witness weight sums the traces of individual projected blocks with a negative middle minor.
+
+The [finite table](../science/polarized.md#finite-batches-and-rare-output-spins) reports selected sizes. At $`n=640`$ the script checks each of the six pooled entries against its limit to absolute tolerance 0.002. This is a regression test at that size. The proof supplies convergence.
+
+### Filter, rate and transpose phase
+
+[audit.py](audit.py) checks the exact rational middle minors at $`s=2/5,4/9,1/2`$. It checks that balancing crosses fidelity one half at $`s=0.445`$. For $`s=1/2`$ it repeats the eight-round recurrence with the largest and smallest Bell weights paired, including the initial projection probability. The surviving fraction is about 0.00003614594 and hashing gives 0.00000868204 ebits per supplied batch.
+
+The script also tests the equatorial coherent matrix element from the [companion bound](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/unflagged.md). For scaled transverse points $`u,v`$ write $`u\wedge v=u_1v_2-u_2v_1`$. The prediction is
+
+```math
+e^{-|u-v|^2/2} e^{-i(9s/4)u\wedge v}.
+```
+
+For $`u=(0.7,0.3)`$ and $`v=(-0.1,0.8)`$ the errors at $`n=10000`$ are below $`10^{-4}`$ for both tested fractions. Subtracting the cofactor instead of adding it would replace $`9/4`$ by $`1/4`$ and gives errors above 0.2. A three-point matrix has opposite least-eigenvalue signs at the two fractions. These tests check the phase convention on selected points. The uniform bound requires the full argument in the companion proof.

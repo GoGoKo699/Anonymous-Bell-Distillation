@@ -4,7 +4,13 @@
 
 Alice and Bob receive $`n`$ Bell pairs. Bob's list is shuffled independently in every batch. Each of his qubits first suffers a phase flip with fixed probability $`(1-q)/2`$, where $`0\lt q\lt1`$, and then an unflagged replacement by the maximally mixed state with probability $`p_n`$. No corresponding slot numbers or error records survive.
 
-## The expected number of replacements decides survival
+## What changes if Alice can encode?
+
+With a phase-flip probability of $`1/8`$ and an unflagged replacement probability of $`1/5`$, the yield from unencoded Bell pairs vanishes. Let Alice replace some travelling halves by clean zeros and apply a joint unitary to the travellers. The critical clean fraction is then **14.759482%** (rounded), with vanishing yield at equality.
+
+The [polarized-spin protocol](science/polarized.md) derives the spin probabilities and shows how two adjacent levels restore a positive rate. At spin $`n/4`$ it keeps about **69.96%** of supplied batches with limiting Bell fidelity **0.5222**. [Shuffled Qubit Purity Threshold](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold) proves the [preparation cost and converse](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/unflagged.md) for every encoder, even when Bob sorts by output spin.
+
+## Without an encoder, the expected replacement count decides survival
 
 Write $`D_n`$ for distillable ebits **per supplied batch** using local operations and two-way classical communication. Take the limit of many independent batches at each size before increasing the size.
 
@@ -36,6 +42,9 @@ With Python 3.10 or newer, from the repository root in a fresh environment, run
 ```sh
 python -m pip install -r verification/requirements.txt
 python -B verification/check.py
+python -B verification/direct_check.py
+python -B verification/finite_check.py
+python -B verification/audit.py
 ```
 
 ## Purpose and contact

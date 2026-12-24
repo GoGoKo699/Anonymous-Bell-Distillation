@@ -2,7 +2,7 @@
 
 Imagine counting the ones in each laboratory. With phase flips alone those counts agree exactly. But reading the counts would destroy the very coherence needed for distillation. The protocol measures a coarser quantity and retains a two-level quantum system.
 
-## Main result
+## Main result for unencoded pairs
 
 Take $`n`$ initially perfect Bell pairs with a fresh hidden uniform permutation on Bob in every batch. His independent phase-flip probability is $`(1-q)/2`$, with fixed $`0\lt q\lt1`$. His additional independent, unflagged probability of replacement by $`I/2`$ is $`p_n`$. Let $`D_n(q,p_n)`$ be the optimal asymptotic two-way LOCC yield in ebits per batch, with failures included.
 
@@ -35,7 +35,17 @@ The quantum yield equals the information in the **relative angle** left after ac
 
 In the last result set $`p_n=\lambda/n`$, take the large-size liminf or limsup, then let $`\lambda`$ grow. The natural logarithm of either yield divided by $`\lambda`$ tends to $`-(1/q-1)/2`$. This order does not give a uniform decay rate for every sequence of growing means.
 
-## Boundaries of the result
+## A clean input budget at fixed noise
+
+The [polarized spin protocol](polarized.md) changes the preparation. Alice can use up to $`r`$ clean zeros among $`n`$ travellers and apply a unitary on the travelling register. The phase flip and unflagged replacement probabilities are fixed at $`1/8`$ and $`1/5`$. For $`r/n\to\rho`$, the boundary is
+
+```math
+\rho_c=1-h_2(13/18)\approx0.14759482.
+```
+
+The yield tends to zero through equality. Above the boundary Alice can encode a Bell qubit in the top two levels of an equatorial spin with $`2j/n\to s\gt4/9`$. Bob projects onto the top two levels of his measured spin. A local filter makes the Bell fidelity strictly greater than one half. The [companion converse](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/unflagged.md) covers arbitrary encoders and all of Bob's output spins.
+
+## Boundaries of the unencoded result
 
 The phase error probability stays strictly between zero and one half. At one half the individual links are separable. At zero phase and replacement noise the known pure-pair result grows logarithmically with size. The present proof relies on summability at fixed $`q\lt1`$. A matching reused across batches, a channel optimized over encoded inputs, or a detector delivering only classical histograms would change the problem.
 
