@@ -1,0 +1,22 @@
+# Anonymous Bell Distillation
+
+> Two separated lists of qubits lose their pairing anew in each batch. A shared count can carry distillable coherence even after extensive phase noise.
+
+## Which result answers the question?
+
+- [Overview](README.md) gives the survival law and a 32-pair example.
+- [Theorems](science/README.md) separates the limits and gives the proof order.
+- [Source and allowed operations](science/model.md) fixes q, the survival of phase coherence, and p, the chance of an unflagged replacement. A replacement changes the bit only half the time.
+- [Coefficient calculation](science/basis.md) gives the finite alternating sum, reference distribution, Hermite expansion and radial density.
+- [Exact rate without replacements](science/entropy.md) derives the entropy gain and the angular information formula.
+- [Critical partial transpose](science/critical.md) accounts for both parity lattices. The norm gives an upper bound on distillation.
+- [Recovery](science/recovery.md) gives the two-level filter, acceptance, fidelity, rate accounting and both sequence criteria.
+- [Endpoint estimates](science/rates.md) proves continuity at zero mean and the ordered large-mean exponent.
+
+## Study or reproduce
+
+- [Learning](learning/README.md) connects Watrous to the proof through [30 questions](learning/MILESTONES.md).
+- [Attribution](references/RELATED_WORK.md) identifies the inherited facts and different access models. See [bibliography](references/references.bib).
+- [Checks](verification/README.md) explains how to run [the driver](verification/check.py), compare direct and compressed states and check limiting formulas.
+
+Count all input batches. Take many independent batches at each size before the size limit. The exponential slope takes a further limit in the mean. Keep the fixed positive mean optimum open. The protocol permits arbitrary local control and makes no claim of fast gate synthesis.

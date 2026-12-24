@@ -1,0 +1,42 @@
+# Entanglement in the surviving count coherence
+
+Imagine counting the ones in each laboratory. With phase flips alone those counts agree exactly. But reading the counts would destroy the very coherence needed for distillation. The protocol measures a coarser quantity and retains a two-level quantum system.
+
+## Main result
+
+Take $`n`$ initially perfect Bell pairs with a fresh hidden uniform permutation on Bob in every batch. His independent phase-flip probability is $`(1-q)/2`$, with fixed $`0\lt q\lt1`$. His additional independent, unflagged probability of replacement by $`I/2`$ is $`p_n`$. Let $`D_n(q,p_n)`$ be the optimal asymptotic two-way LOCC yield in ebits per batch, with failures included.
+
+```math
+\begin{aligned}
+\liminf_{n\to\infty}D_n(q,p_n)>0
+&\iff np_n=O(1),\\
+D_n(q,p_n)\to0 &\iff np_n\to\infty .
+\end{aligned}
+```
+
+When the mean goes to zero the exact limit has a statistical interpretation. Let $`X,Z`$ be independent standard circular complex Gaussians and $`Y=qX+\sqrt{1-q^2}Z`$. Then, in bits,
+
+```math
+C(q)=I(X;Y)-I(|X|;|Y|).
+```
+
+The quantum yield equals the information in the **relative angle** left after accounting for both radii. The Gaussian variables describe the limiting matrix coefficients. No laboratory is handed a sample of these variables.
+
+## How the argument fits together
+
+| Step | Scientific question | Result |
+| --- | --- | --- |
+| 1 | [What does the shuffle erase?](model.md) | Independent local spin labels survive. A normalized weight expansion bounds even the transposed tails. |
+| 2 | [What replaces exponentially large matrices?](basis.md) | Spin coefficients converge to complex Hermite modes with a Gaussian likelihood. |
+| 3 | [How many ebits survive pure dephasing?](entropy.md) | Maximally correlated blocks give an exact entropy difference. Uniform second moments control rare flags. |
+| 4 | [How much can count errors cost?](critical.md) | The limiting partial transpose splits into two parity sectors. Reflection gives their exact trace norms. |
+| 5 | [How does one recover qubits?](recovery.md) | Matched adjacent levels detect the same radial inequality as the converse and give a positive rate. |
+| 6 | [How fast does the yield fall?](rates.md) | Vanishing means preserve the dephasing value. At large fixed means the upper and lower yields have the same exponential rate. |
+
+In the last result set $`p_n=\lambda/n`$, take the large-size liminf or limsup, then let $`\lambda`$ grow. The natural logarithm of either yield divided by $`\lambda`$ tends to $`-(1/q-1)/2`$. This order does not give a uniform decay rate for every sequence of growing means.
+
+## Boundaries of the result
+
+The phase error probability stays strictly between zero and one half. At one half the individual links are separable. At zero phase and replacement noise the known pure-pair result grows logarithmically with size. The present proof relies on summability at fixed $`q\lt1`$. A matching reused across batches, a channel optimized over encoded inputs, or a detector delivering only classical histograms would change the problem.
+
+For positive finite mean the norm bound and achievable rate need not agree. The distinction is visible in the [numerical comparisons](../verification/README.md). See [attribution](../references/RELATED_WORK.md) for the earlier pure-pair law and strict-contraction comparison, or [start with the learning route](../learning/README.md).

@@ -1,6 +1,6 @@
 # What the laboratories receive
 
-A source emits $`n`$ qubit pairs in the state $`|\Phi\rangle=(|00\rangle+|11\rangle)/\sqrt2`$. Alice keeps the first half of each. Bob's qubits undergo three operations in order.
+A source emits $`n`$ independent pairs, each in the state $`|\Phi\rangle=(|00\rangle+|11\rangle)/\sqrt2`$. Alice keeps the first half of each. Bob's qubits undergo three operations in order.
 
 1. Independently apply a phase flip with probability $`(1-q)/2`$, where $`0\lt q\lt1`$ is fixed.
 2. Independently replace each qubit by the maximally mixed state with probability $`p=p_n`$.
