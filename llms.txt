@@ -16,7 +16,7 @@
 ## With a clean-slot budget
 
 - [Polarized-spin recovery](science/polarized.md) derives the limiting two-level state at fixed local noise, shows why balancing matters and charges all failed projections.
-- [Shuffled Qubit Purity Threshold](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/e3bab2b6544cca13429d615126b5e9794f720085/science/unflagged.md) proves the matching arbitrary-encoder converse with all spin information available to Bob.
+- [Shuffled Qubit Purity Threshold](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/unflagged.md) proves the matching arbitrary-encoder converse with all spin information available to Bob.
 
 ## Study or reproduce
 

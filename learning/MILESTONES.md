@@ -222,7 +222,7 @@ Each heading states the question. **Requires** lists direct prerequisites. Each 
 
 **Role** Identify the new preparation resource. **Connection** The reduced rank lets the sender repeat a chosen pair of levels in distinct multiplicity spaces of a spin proportional to batch size.
 
-**Requires** M06, M08, M25. **Sources** [Polarized input](../science/polarized.md) · [Spin counting](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/e3bab2b6544cca13429d615126b5e9794f720085/science/unflagged.md) · [Watrous §§6.3.1, 7.1][book]
+**Requires** M06, M08, M25. **Sources** [Polarized input](../science/polarized.md) · [Spin counting](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/unflagged.md) · [Watrous §§6.3.1, 7.1][book]
 
 ### M28 How should Bob combine his output spins?
 
@@ -246,6 +246,6 @@ Each heading states the question. **Requires** lists direct prerequisites. Each 
 
 **Role** Distinguish finite conditional successes from a positive limiting yield. **Connection** The uniform transpose bound and spin cost force extinction through the clean fraction $`1-h_2(13/18)`$. Above it the two-level protocol gives a positive lower limit. The optimal positive rate remains open.
 
-**Requires** M10, M27, M28, M29. **Sources** [Finite-spin tests](../science/polarized.md) · [Uniform bound](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/e3bab2b6544cca13429d615126b5e9794f720085/science/rotation-bound.md) · [Watrous §§3.3, 6.2.2][book]
+**Requires** M10, M27, M28, M29. **Sources** [Finite-spin tests](../science/polarized.md) · [Uniform bound](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/rotation-bound.md) · [Watrous §§3.3, 6.2.2][book]
 
 [book]: https://cs.uwaterloo.ca/~watrous/TQI/

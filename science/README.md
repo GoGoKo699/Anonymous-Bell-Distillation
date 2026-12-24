@@ -43,7 +43,7 @@ The [polarized spin protocol](polarized.md) changes the preparation. Alice can u
 \rho_c=1-h_2(13/18)\approx0.14759482.
 ```
 
-The yield tends to zero through equality. Above the boundary Alice can encode a Bell qubit in the top two levels of an equatorial spin with $`2j/n\to s\gt4/9`$. Bob projects onto the top two levels of his measured spin. A local filter makes the Bell fidelity strictly greater than one half. The [companion converse](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/e3bab2b6544cca13429d615126b5e9794f720085/science/unflagged.md) covers arbitrary encoders and all of Bob's output spins.
+The yield tends to zero through equality. Above the boundary Alice can encode a Bell qubit in the top two levels of an equatorial spin with $`2j/n\to s\gt4/9`$. Bob projects onto the top two levels of his measured spin. A local filter makes the Bell fidelity strictly greater than one half. The [companion converse](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/unflagged.md) covers arbitrary encoders and all of Bob's output spins.
 
 ## Boundaries of the unencoded result
 

@@ -8,7 +8,7 @@ Alice and Bob receive $`n`$ Bell pairs. Bob's list is shuffled independently in 
 
 With a phase-flip probability of $`1/8`$ and an unflagged replacement probability of $`1/5`$, the yield from unencoded Bell pairs vanishes. Let Alice replace some travelling halves by clean zeros and apply a joint unitary to the travellers. The critical clean fraction is then **14.759482%** (rounded), with vanishing yield at equality.
 
-The [polarized-spin protocol](science/polarized.md) derives the spin probabilities and shows how two adjacent levels restore a positive rate. At spin $`n/4`$ it keeps about **69.96%** of supplied batches with limiting Bell fidelity **0.5222**. [Shuffled Qubit Purity Threshold](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold) proves the [preparation cost and converse](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/e3bab2b6544cca13429d615126b5e9794f720085/science/unflagged.md) for every encoder, even when Bob sorts by output spin.
+The [polarized-spin protocol](science/polarized.md) derives the spin probabilities and shows how two adjacent levels restore a positive rate. At spin $`n/4`$ it keeps about **69.96%** of supplied batches with limiting Bell fidelity **0.5222**. [Shuffled Qubit Purity Threshold](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold) proves the [preparation cost and converse](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/unflagged.md) for every encoder, even when Bob sorts by output spin.
 
 ## Without an encoder, the expected replacement count decides survival
 

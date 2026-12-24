@@ -183,7 +183,7 @@ The [finite table](../science/polarized.md#finite-batches-and-rare-output-spins)
 
 [audit.py](audit.py) checks the exact rational middle minors at $`s=2/5,4/9,1/2`$. It checks that balancing crosses fidelity one half at $`s=0.445`$. For $`s=1/2`$ it repeats the eight-round recurrence with the largest and smallest Bell weights paired, including the initial projection probability. The surviving fraction is about 0.00003614594 and hashing gives 0.00000868204 ebits per supplied batch.
 
-The script also tests the equatorial coherent matrix element from the [companion bound](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/e3bab2b6544cca13429d615126b5e9794f720085/science/unflagged.md). For scaled transverse points $`u,v`$ write $`u\wedge v=u_1v_2-u_2v_1`$. The prediction is
+The script also tests the equatorial coherent matrix element from the [companion bound](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/unflagged.md). For scaled transverse points $`u,v`$ write $`u\wedge v=u_1v_2-u_2v_1`$. The prediction is
 
 ```math
 e^{-|u-v|^2/2} e^{-i(9s/4)u\wedge v}.

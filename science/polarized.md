@@ -2,7 +2,7 @@
 
 With a fixed replacement probability of one fifth, the [unencoded yield](recovery.md) vanishes. What changes if Alice can start some travelling qubits in a known pure state? She can put a Bell qubit into the two highest levels of a large spin along $`x`$. The shuffle erases which copy of this spin she used. Bob can still read two levels of his own spin without learning the matching.
 
-**The threshold is 14.759482% clean qubits per batch, rounded.** This page proves achievability, including the probability of every accepted output spin. The [companion theorem on arbitrary encoders](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/e3bab2b6544cca13429d615126b5e9794f720085/science/unflagged.md) gives the uniform converse. The precise positive rate remains open.
+**The threshold is 14.759482% clean qubits per batch, rounded.** This page proves achievability, including the probability of every accepted output spin. The [companion theorem on arbitrary encoders](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/unflagged.md) gives the uniform converse. The precise positive rate remains open.
 
 ## The preparation and the rate
 
@@ -20,14 +20,8 @@ s_\rho&=I^{-1}(\rho),\quad 0\le s_\rho\le1,\\
 \end{aligned}
 ```
 
-The two conclusions are
-
-```math
-\begin{aligned}
-\rho\le\rho_c&\implies D_{n,r}\to0,\\
-\rho\gt\rho_c&\implies\liminf_n D_{n,r}\gt0.
-\end{aligned}
-```
+* If $`\rho\le\rho_c`$, then $`D_{n,r}\to0`$.
+* If $`\rho\gt\rho_c`$, then $`\liminf_n D_{n,r}\gt0`$.
 
 ## How Alice reaches a linear spin
 
@@ -365,7 +359,7 @@ Starting at $`p_0`$, multiply by $`P/2`$ each round. After eight rounds the limi
 
 ## Why a different decoder cannot lower the threshold
 
-The sign of a single projected minor only tests this particular protocol. The [uniform spin bound](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/e3bab2b6544cca13429d615126b5e9794f720085/science/unflagged.md) applies to any state on a reference and spin $`j`$. For the delivered state $`\omega_j`$ it gives
+The sign of a single projected minor only tests this particular protocol. The [uniform spin bound](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/unflagged.md) applies to any state on a reference and spin $`j`$. For the delivered state $`\omega_j`$ it gives
 
 ```math
 \|\omega_j^{T_B}\|_1
