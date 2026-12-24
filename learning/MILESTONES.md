@@ -1,6 +1,6 @@
 # From a shuffled pair list to a distillation threshold
 
-The first **10 background questions** go from one noisy pair to the operational meaning of a rate and the tools that bound it. The next **20 innovation questions** start over at one matrix entry, then build the limiting law, the converse and the protocol. The longer second phase gives separate space to three steps that require different arguments. They are controlling errors in growing dimension, translating those estimates into a rate, and comparing the two orders of limits.
+The first **10 background questions** go from one noisy pair to the operational meaning of a rate and the tools that bound it. Of the **20 innovation questions**, the first sixteen build the limiting law and recovery protocol for the fixed Bell source. The last four ask how an encoder with clean slots changes the spin distribution and the two-level experiment.
 
 Each heading states the question. **Requires** lists direct prerequisites. Each Watrous pointer identifies the starting concept in [the textbook][book]. The accompanying proof link locates the additional argument in this project. The [reading guide](README.md) translates between their conventions.
 
@@ -168,84 +168,84 @@ Each heading states the question. **Requires** lists direct prerequisites. Each 
 
 **Requires** M02, M13, M16. **Sources** [Count transition](../science/critical.md#first-resolve-changes-of-count) · [Watrous §7.1][book]
 
-### M21 Why are there two lattices after partial transpose?
+### M21 How do the two transpose lattices enter the norm?
 
-**Target** Bob's transpose conserves total weight. Centering Alice's weight at half that total produces integer coordinates for even totals and half-odd coordinates for odd totals.
+**Target** Bob's transpose conserves total weight. Centering Alice's weight at half that total yields integer or half-odd coordinates according to parity. Count each shift and displacement once across the two lattices.
 
-**Role** Identify the correct blocks of the converse. **Connection** Each parity has one block per unit of the anchor weight. Dropping either lattice loses part of the norm.
+**Role** Justify summing the block norms. **Connection** Bounded shifts give bounded block sizes, and the integrated tail estimate controls the error as the cutoff grows.
 
-**Requires** M03, M20. **Sources** [Transpose coordinates](../science/critical.md#two-ladders-for-the-transpose) · [Watrous Definition 6.39][book]
+**Requires** M03, M13, M15, M20. **Sources** [Transpose coordinates and summation](../science/critical.md#two-ladders-for-the-transpose) · [Watrous Definition 6.39][book]
 
-### M22 Why does the sum of block norms have a limit?
+### M22 Where does the limiting partial transpose acquire negative eigenvalues?
 
-**Target** With bounded shifts each block has bounded size. The compact estimates handle missing end levels, and integrated absolute summability controls the error when the cutoffs are removed.
+**Target** For angular concentration $`A\le B`$ the kernel is positive. For $`A\gt B`$, column reflection swaps the parameters without changing singular values and gives norm above one.
 
-**Role** Justify the passage from finite blocks to an averaged trace norm. **Connection** Together the parities count each shift and displacement pair exactly once.
+**Role** Identify which outcomes a filter might keep. **Connection** As the fixed mean grows, the mass contributing excess norm goes to zero by integrable domination.
 
-**Requires** M13, M15, M16, M21. **Sources** [Summing the two lattices](../science/critical.md#two-ladders-for-the-transpose) · [Watrous Definition 6.39][book]
+**Requires** M16, M21. **Sources** [Reflection calculation](../science/critical.md#diagonalizing-the-sign-by-reflection) · [Watrous Definition 6.39][book]
 
-### M23 Where does the limiting partial transpose acquire negative eigenvalues?
+### M23 How can adjacent levels isolate this region?
 
-**Target** The Fourier kernel is positive for $`B\ge A`$, where $`A`$ is the conditional angular concentration. For $`A>B`$, column reflection swaps the parameters without changing singular values and gives norm greater than one.
+**Target** Assign amplitude $`1/\sqrt2`$ to each two-level interval and complete the instrument by failure. Pool matching intervals. Use monotonicity of $`I_1/I_0`$ to find a window inside $`A\gt B`$ with Bell fidelity above one half.
 
-**Role** Locate the part of the radial distribution responsible for excess norm. **Connection** The sign change suggests which local outcomes a protocol might keep.
+**Role** Recover two qubits while preserving a coherent transition. **Connection** The window has positive mass for each fixed finite mean, even when it is far into the radial tail.
 
-**Requires** M16, M22. **Sources** [Reflection calculation](../science/critical.md#diagonalizing-the-sign-by-reflection) · [Watrous Definition 6.39][book]
+**Requires** M07, M16, M20, M22. **Sources** [Local filter](../science/recovery.md#keep-two-adjacent-levels) and [fidelity](../science/recovery.md#what-survives-pooling) · [Watrous §6.2.2][book]
 
-### M24 Why must the yield vanish when the expected count diverges?
-
-**Target** The critical trace norm tends to one in expectation by integrable domination as the fixed mean grows. Extra replacements can be implemented locally, so comparison with every fixed mean gives extinction along any diverging sequence.
-
-**Role** Prove the upper half of the threshold. **Connection** Monotonicity transfers the fixed-mean theorem without requiring a uniform approximation in a growing mean.
-
-**Requires** M10, M23. **Sources** [Diverging counts](../science/critical.md#consequence-for-diverging-noise-counts) · [Watrous §6.2.2][book]
-
-### M25 Which local operation can retain a coherence between adjacent weights?
-
-**Target** Each successful outcome maps two neighboring levels to a qubit with amplitude factor $`1/\sqrt2`$. A level belongs to at most two intervals, so a failure outcome completes each instrument.
-
-**Role** Turn a ladder into an accessible two-qubit experiment. **Connection** The parties compare interval labels while preserving uncertainty about the occupied level.
-
-**Requires** M07, M20. **Sources** [Local filter](../science/recovery.md#keep-two-adjacent-levels) · [Watrous §6.2.2][book]
-
-### M26 Which successful outcomes have Bell fidelity above one half?
-
-**Target** Pooling matched intervals gives one useful coherence and two mismatch populations. The ratio $`I_1/I_0`$ increases with concentration, so a positive-mass window strictly inside $`A>B`$ suffices.
-
-**Role** Identify a distillable output with positive acceptance. **Connection** The filter selects the same region that contributes excess norm in M23.
-
-**Requires** M16, M23, M25. **Sources** [Pooled state and fidelity](../science/recovery.md#what-survives-pooling) · [Watrous §6.2.2][book]
-
-### M27 How does a probabilistic success give an unconditional rate?
+### M24 How does a probabilistic success give an unconditional rate?
 
 **Target** A fixed fidelity advantage permits finitely many recurrence rounds followed by hashing. Charging discarded pairs and imposing quotas just below the success frequencies gives a positive yield per attempted batch.
 
 **Role** Supply the lower bound at each finite mean. **Connection** The many-batch limit makes the probability of failing a quota vanish even for a rare acceptance window.
 
-**Requires** M08, M26. **Sources** [Recurrence and quotas](../science/recovery.md#from-successful-qubits-to-a-rate) · [Watrous §6.2.2][book]
+**Requires** M08, M23. **Sources** [Recurrence and quotas](../science/recovery.md#from-successful-qubits-to-a-rate) · [Watrous §6.2.2][book]
 
-### M28 What happens if the expected count oscillates?
+### M25 Which replacement sequences force extinction?
 
-**Target** A bounded mean gives a strictly positive lower limit by comparison with a fixed larger mean. A diverging subsequence forces the lower limit to zero. Full extinction requires divergence of the whole sequence.
+**Target** Bob can add replacements locally. Compare with each fixed mean to show extinction for every diverging sequence and a positive lower limit for every bounded sequence. Apply both arguments to subsequences of oscillating means.
 
-**Role** State both threshold equivalences. **Connection** The same local degradation comparison works in opposite directions for the upper and lower bounds.
+**Role** Establish the two threshold equivalences. **Connection** A diverging subsequence alone can force the lower limit to zero while other subsequences retain a useful rate.
 
-**Requires** M24, M27. **Sources** [Threshold theorem](../science/recovery.md#the-threshold-including-oscillating-sequences) · [Watrous §6.2.2][book]
+**Requires** M10, M22, M24. **Sources** [Diverging counts](../science/critical.md#consequence-for-diverging-noise-counts) and [oscillations](../science/recovery.md#the-threshold-including-oscillating-sequences) · [Watrous §6.2.2][book]
 
-### M29 Why do the upper and lower bounds have the same large-mean exponent?
+### M26 Why do the upper and lower bounds have the same large-mean exponent?
 
-**Target** The radial tail beyond $`B`$ has exponential cost. A fixed-width interval just beyond it pays the same cost, and the additional loss from recurrence is only polynomial in the mean.
+**Target** Price the radial tail beyond $`B`$ and a fixed-width interval just beyond it. Show that recurrence costs only a polynomial factor in the mean. Recover the natural-log slope $`-(1/q-1)/2`$ for both envelopes.
 
-**Role** Determine the natural-log slope $`-(1/q-1)/2`$ of both size-limit envelopes. **Connection** The converse and the attainable rate sample the same rare spin region.
+**Role** Separate the known exponent from the open optimal rate at fixed positive mean. **Connection** The size limit comes first at each fixed mean. This slope alone gives no uniform exponent for all diverging sequences.
 
-**Requires** M23, M26, M27. **Sources** [Large-mean estimates](../science/rates.md#many-replacements-after-the-large-batch-limit) · [Watrous §6.2.2][book]
+**Requires** M19, M22, M23, M24, M25. **Sources** [Large-mean estimates](../science/rates.md#many-replacements-after-the-large-batch-limit) · [Watrous §6.2.2][book]
 
-### M30 Which conclusions depend on the order of limits?
+### M27 Why can clean zeros change the conclusion at fixed replacement probability?
 
-**Target** The exact value at vanishing mean and extinction at diverging mean hold along the specified sequences. The exponential slope takes the large-batch limit at fixed mean first. The optimal rate at a fixed positive mean remains open.
+**Target** Set $`q=3/4`$ and $`p_n=1/5`$. Move a unitary acting on all Bell halves to the reference by transposition. Then replace some travelling halves by clean zeros and compute how the travelling rank changes.
 
-**Role** Delimit the result. **Connection** Independent repetition defines the operational rate, growth in batch size exposes the threshold, and a subsequent increase of the mean resolves the decay exponent.
+**Role** Identify the new preparation resource. **Connection** The reduced rank lets the sender repeat a chosen pair of levels in distinct multiplicity spaces of a spin proportional to batch size.
 
-**Requires** M08, M19, M28, M29. **Sources** [Sequence criteria](../science/recovery.md#the-threshold-including-oscillating-sequences) and [endpoint limits](../science/rates.md) · [Watrous §6.2.2][book]
+**Requires** M06, M08, M25. **Sources** [Polarized input](../science/polarized.md) · [Spin counting](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/e3bab2b6544cca13429d615126b5e9794f720085/science/unflagged.md) · [Watrous §§6.3.1, 7.1][book]
+
+### M28 How should Bob combine his output spins?
+
+**Target** Start with input spin $`j\sim sn/2`$ and the two highest levels along x. Use rotation orthogonality to recover the projected state for each output spin. Sum the unnormalized matrices and check that their combined trace is the success probability.
+
+**Role** Obtain a physical two-qubit state with all failures charged. **Connection** The output spin concentrates near $`3j/5`$ on the scale $`\sqrt n`$. Equal weights for different spins would give the wrong experiment.
+
+**Requires** M07, M12, M27. **Sources** [Projection and spin probabilities](../science/polarized.md) · [Watrous §7.1][book]
+
+### M29 Why does a negative minor appear before raw Bell fidelity exceeds one half?
+
+**Target** Check the scaled minors $`171/3424`$ at $`s=2/5`$ and $`-153/2744`$ at $`s=1/2`$. At $`s=0.445`$, equalize the two mismatch populations. Verify that the fidelity crosses one half and that success remains positive.
+
+**Role** Convert the sign change at $`4/9`$ into an attainable rate above it. **Connection** The filter replaces the arithmetic mean of the mismatch populations in the fidelity test by their geometric mean.
+
+**Requires** M03, M24, M28. **Sources** [Balancing and recurrence](../science/polarized.md) · [Watrous §6.2.2][book]
+
+### M30 Can individual output spins rescue a failed pooled test?
+
+**Target** At $`s=2/5`$, find a finite batch with a positive pooled minor and a negative minor in some spin blocks. Compare their combined success weight with the rate bound that retains all of Bob's spins.
+
+**Role** Distinguish finite conditional successes from a positive limiting yield. **Connection** The uniform transpose bound and spin cost force extinction through the clean fraction $`1-h_2(13/18)`$. Above it the two-level protocol gives a positive lower limit. The optimal positive rate remains open.
+
+**Requires** M10, M27, M28, M29. **Sources** [Finite-spin tests](../science/polarized.md) · [Uniform bound](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/e3bab2b6544cca13429d615126b5e9794f720085/science/rotation-bound.md) · [Watrous §§3.3, 6.2.2][book]
 
 [book]: https://cs.uwaterloo.ca/~watrous/TQI/

@@ -2,13 +2,13 @@
 
 Two laboratories lose the correspondence between their lists of qubits. What can they still do with the lists as quantum systems? A useful starting example is a batch of two Bell pairs. Bob can receive the original order or the swapped order. Either way the counts of ones agree when there are only phase errors. Reading both counts would reveal this agreement while destroying coherence between the possible counts.
 
-The [30 questions in the milestone map](MILESTONES.md) trace that example into the [main results and proofs](../science/README.md). The background is John Watrous, [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/) (Cambridge University Press, 2018). Three parts of the book supply the definitions below. The project adds a particular noise model, the limiting calculation and an explicit recovery procedure.
+The [30 questions in the milestone map](MILESTONES.md) trace that example into the [main results and proofs](../science/README.md). The background is John Watrous, [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/) (Cambridge University Press, 2018). Start with the fixed Bell source in the first three sections below. Then [change the preparation](../science/polarized.md) and see why the same channel can admit a different recovery protocol.
 
 ## One copy and one rate
 
 In **§6.2.2**, the repeated resource in a distillation problem is a bipartite state. Here that state is $`\rho_n(q,p_n)`$, the mixed state of an **entire batch** after the noise and the unrecorded shuffle. The textbook's asymptotic copy count becomes the number of independent batches, denoted by $`M`$ in the [model](../science/model.md). The batch size $`n`$ stays fixed while that count grows. The distillable entanglement of the batch is $`D_n(q,p_n)`$, in ebits per supplied batch.
 
-The laboratories know the bases and the noise probabilities. They have quantum storage, local operations and two-way classical communication. They receive neither a noise record nor the original matching. The source fixes the input Bell pairs, and each new batch has fresh randomness. A reused matching would allow information from one batch to help label another.
+The laboratories know the bases and the noise probabilities. They have quantum storage, local operations and two-way classical communication. They receive neither a noise record nor the original matching. In the original model the source supplies only Bell pairs, and each new batch has fresh randomness. A reused matching would allow information from one batch to help label another.
 
 For example, a filter accepting five batches in a hundred still charges all hundred to the rate. The accepted qubits need further processing. The [quota argument](../science/recovery.md#from-successful-qubits-to-a-rate) converts random yields into a prescribed output length with vanishing probability of a shortage.
 
@@ -33,3 +33,15 @@ At zero replacement the common weight gives a special form of the state. The [en
 With a finite expected number of replacements, the same coefficients identify a region where the partial transpose has excess trace norm. The [recovery protocol](../science/recovery.md) uses adjacent levels in that region to produce qubits of Bell fidelity above one half. For two expected replacements and $`q=1/2`$, the example in that proof accepts about five percent of large batches with conditional fidelity about 0.603. These numbers illustrate the distinction between acceptance, fidelity and final yield.
 
 The [endpoint arguments](../science/rates.md) recover the exact value for vanishing expected replacements and a decay exponent when the fixed mean grows after the large-size limit. The exact optimal yield at a fixed positive mean remains open.
+
+## What if Alice can prepare clean qubits?
+
+Take a phase-flip probability of $`1/8`$, hence $`q=3/4`$, and a replacement probability of $`1/5`$. With only Bell halves travelling, even a unitary on them can be transferred to the reference by the maximally entangled state identity used in Watrous **§6.3.1**. The expected number of replacements grows as $`n/5`$, so this source has vanishing yield.
+
+In the [encoded experiment](../science/polarized.md), Alice may instead use up to $`r`$ clean zeros in each preparation, keeping references for the other slots. Her unitary acts only on the travelling qubits. This changes which spin spaces she can fill. Repeat the two-level test with input spin $`j`$ close to $`sn/2`$ and use the **two highest magnetic levels along x**. Bob can still read his total spin. He rejects spin zero and keeps the top two levels in each other spin when that projection succeeds.
+
+Use the one-pair diagnostic again. After dividing the pooled state by its 00 population, call the mismatch populations $`b,d`$ and the 00-to-11 coherence $`h`$. The sign of $`bd-h^2`$ now distinguishes the two probes. It is positive at $`s=2/5`$ and negative at $`s=1/2`$. Between them, try $`s=0.445`$. The raw Bell fidelity is about 0.499585. Alice can attenuate one amplitude by $`\sqrt{b/d}`$, equalizing the mismatch populations and lifting the fidelity to about 0.500235. Count the failures of this additional filter.
+
+After recurrence and hashing, this gives a positive rate whenever $`s\gt4/9`$ is fixed and the limiting clean fraction strictly exceeds the cost $`1-h_2((1+s)/2)`$. A failed pooled test leaves open a strategy that selects individual output spins. The [full spin bound](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/e3bab2b6544cca13429d615126b5e9794f720085/science/rotation-bound.md) keeps all these outcomes, using the completely bounded trace norm of Watrous **§3.3** to include arbitrary references. Together with [spin counting](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/e3bab2b6544cca13429d615126b5e9794f720085/science/unflagged.md), it gives a critical clean fraction of $`1-h_2(13/18)`$. The optimal yield vanishes at equality and has positive lower limit above it.
+
+[Work through the 30 questions](MILESTONES.md) · [Read the encoded recovery proof](../science/polarized.md)
