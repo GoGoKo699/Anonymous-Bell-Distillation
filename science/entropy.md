@@ -74,7 +74,7 @@ If $`t>0`$, normalize these restrictions to $`\eta=P\rho P/t`$ and $`\omega=P\si
 \begin{aligned}
 tD(\eta\Vert\Delta\eta)
 &\le tD(\eta\Vert\omega)\\
-&\le t\log_2\|\omega^{-1/4}\eta\omega^{-1/4}\|_2^2\\
+&\le t\log_2(\|\omega^{-1/4}\eta\omega^{-1/4}\|_2^2)\\
 &\le t\log_2(Q/t^2).
 \end{aligned}
 \qquad (5)

@@ -6,7 +6,7 @@ Assume $`np_n\to\lambda\in[0,\infty)`$. Write $`B=\lambda/2`$ and $`g_d(t)=e^{-t
 
 ```math
 \begin{aligned}
-\lim_{n\to\infty}\log_2\|\rho_n^\Gamma\|_1
+\lim_{n\to\infty}\log_2(\|\rho_n^\Gamma\|_1)
  &= U_q(\lambda),\\
 U_q(\lambda)
  &=\log_2\mathbb E\max\left\{1,\frac{g_0(B)}{g_0(A)}\right\}.

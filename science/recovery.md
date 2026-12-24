@@ -87,8 +87,8 @@ If $`np_n`$ is eventually bounded by $`L`$, locally add independent replacements
 
 ```math
 \begin{aligned}
-\liminf_n D_n(q,p_n)>0&\iff np_n=O(1),\\
-D_n(q,p_n)\to0&\iff np_n\to\infty.
+\liminf_n D_n(q,p_n)>0&\Leftrightarrow np_n=O(1),\\
+D_n(q,p_n)\to0&\Leftrightarrow np_n\to\infty.
 \end{aligned}
 ```
 

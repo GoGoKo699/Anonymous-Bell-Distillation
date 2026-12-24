@@ -9,8 +9,8 @@ Take $`n`$ initially perfect Bell pairs with a fresh hidden uniform permutation 
 ```math
 \begin{aligned}
 \liminf_{n\to\infty}D_n(q,p_n)>0
-&\iff np_n=O(1),\\
-D_n(q,p_n)\to0 &\iff np_n\to\infty .
+&\Leftrightarrow np_n=O(1),\\
+D_n(q,p_n)\to0 &\Leftrightarrow np_n\to\infty .
 \end{aligned}
 ```
 
