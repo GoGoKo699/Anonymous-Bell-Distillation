@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: '376f9e5c49564f12ed6e20b9a70b6d77d2bd57c4'
+      CAPTURE_REVISION: 'c4856041e455de0734dd0d52b2a1a5086fe675b5'
       PROOF_PAGE: 'science/polarized.md'
     steps:
       - name: Check out validation helper source
