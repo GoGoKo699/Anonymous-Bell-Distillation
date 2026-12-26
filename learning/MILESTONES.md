@@ -1,6 +1,6 @@
 # From a shuffled pair list to a distillation threshold
 
-The first **10 background questions** go from one noisy pair to the operational meaning of a rate and the tools that bound it. Of the **20 innovation questions**, the first sixteen build the limiting law and recovery protocol for the fixed Bell source. The last four ask how an encoder with clean slots changes the spin distribution and the two-level experiment.
+The first **10 background questions** go from one noisy pair to the operational meaning of a rate and the tools that bound it. Of the **20 innovation questions**, the first sixteen build the limiting law and recovery protocol for the fixed Bell source. The last four ask how clean slots and hidden routing change which qubits can be recovered.
 
 Each heading states the question. **Requires** lists direct prerequisites. Each Watrous pointer identifies the starting concept in [the textbook][book]. The accompanying proof link locates the additional argument in this project. The [reading guide](README.md) translates between their conventions.
 
@@ -236,16 +236,18 @@ Each heading states the question. **Requires** lists direct prerequisites. Each 
 
 **Target** Check the scaled minors $`171/3424`$ at $`s=2/5`$ and $`-153/2744`$ at $`s=1/2`$. At $`s=0.445`$, equalize the two mismatch populations. Verify that the fidelity crosses one half and that success remains positive.
 
+Also test a finite $`s=2/5`$ batch with a positive pooled minor and useful individual output spins. Compare the [bound retaining all spins](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/rotation-bound.md) and the clean cost at $`4/9`$.
+
 **Role** Convert the sign change at $`4/9`$ into an attainable rate above it. **Connection** The filter replaces the arithmetic mean of the mismatch populations in the fidelity test by their geometric mean.
 
 **Requires** M03, M24, M28. **Sources** [Balancing and recurrence](../science/polarized.md) · [Watrous §6.2.2][book]
 
-### M30 Can individual output spins rescue a failed pooled test?
+### M30 When can the laboratories profit from keeping slot labels?
 
-**Target** At $`s=2/5`$, find a finite batch with a positive pooled minor and a negative minor in some spin blocks. Compare their combined success weight with the rate bound that retains all of Bob's spins.
+**Target** With a 20% clean budget, show that reshuffling recovers the full-shuffle protocol at 45% pinned. For five pins among ten slots, derive the correct arrival probability 0.6. Then check the limiting probe example at 49% pinned. Balance the two mismatch populations and use a sum of error probabilities to justify recovering all probe lists jointly.
 
-**Role** Distinguish finite conditional successes from a positive limiting yield. **Connection** The uniform transpose bound and spin cost force extinction through the clean fraction $`1-h_2(13/18)`$. Above it the two-level protocol gives a positive lower limit. The optimal positive rate remains open.
+**Role** Separate a constant number of ebits per batch from a linear yield. **Connection** Signal probes share one hidden permutation. Independence across batches at fixed size suffices for distillation. The full converse includes equality at the routing boundary.
 
-**Requires** M10, M27, M28, M29. **Sources** [Finite-spin tests](../science/polarized.md) · [Uniform bound](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/rotation-bound.md) · [Watrous §§3.3, 6.2.2][book]
+**Requires** M03, M05, M08, M24, M27, M29. **Sources** [Hidden pins and two protocols](../science/routing.md) · [Collective bound](../science/routing.md#why-the-boundary-includes-equality) · [Watrous §§6.2.2, 7.1][book]
 
 [book]: https://cs.uwaterloo.ca/~watrous/TQI/

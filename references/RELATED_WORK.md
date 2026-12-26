@@ -35,3 +35,7 @@ The Gaussian channels of [Ahmed et al.](https://arxiv.org/abs/2609.39747) and [t
 This comparison concerns the cited models and results. The distinctions do not establish an exhaustive priority claim.
 
 [Structured bibliography](references.bib) · [Scientific account](../science/README.md)
+
+## Repeated batches with hidden pins
+
+The [two protocols](../science/routing.md) use the same per-batch accounting as the fully shuffled problem. [Shuffled Qubit Purity Threshold](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3759c2d5345c623b812692a3e9c602ce8ed8d14/science/routing.md) bounds the polarization with the reference intact. [Partial Shuffle Entanglement](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/fd8e32edc023a8e1f7290898e2054347d6e13f60/science/routing.md) proves the upper bound under a fresh uniform hidden set and a hard clean-slot budget. Its earlier one-block guarantee under a minimum number of correct positions uses a different source model and success criterion.
