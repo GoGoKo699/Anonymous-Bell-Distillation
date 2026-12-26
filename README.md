@@ -14,7 +14,7 @@ The [polarized-spin protocol](science/polarized.md) derives the spin probabiliti
 
 Keep the same noise and allow one clean zero per five travellers. A fresh hidden set of positions stays fixed, and the rest are uniformly shuffled. With **45% pinned**, a deliberate second shuffle already gives the optimal order of growth, a positive constant in ebits per batch. With **49% pinned**, leaving some Bell pairs untouched and biasing the remaining travellers toward zero gives a linear yield.
 
-The [two protocols](science/routing.md) meet at a boundary of about **48.0894%**. The yield stays bounded at the exact boundary. [Shuffled Qubit Purity Threshold](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/main/science/routing.md) controls the polarization available to any encoder. [Partial Shuffle Entanglement](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/routing.md) bounds the whole delivered batch even when the laboratories use all the slot information.
+The [two protocols](science/routing.md) meet at a boundary of about **48.0894%**. The yield stays bounded at the exact boundary. [Shuffled Qubit Purity Threshold](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3759c2d5345c623b812692a3e9c602ce8ed8d14/science/routing.md) controls the polarization available to any encoder. [Partial Shuffle Entanglement](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/fd8e32edc023a8e1f7290898e2054347d6e13f60/science/routing.md) bounds the whole delivered batch even when the laboratories use all the slot information.
 
 ## Without an encoder, the expected replacement count decides survival
 

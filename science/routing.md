@@ -33,7 +33,7 @@ The next two protocols supply the lower bounds. The [collective converse](#why-t
 
 ## Deliberately reshuffling
 
-Bob applies a fresh independent uniform permutation and forgets it. Even conditional on the original permutation, their composition is uniform. The local noise commutes with permutations, so the resulting state, **including Alice's reference**, is exactly the state in the [fully shuffled experiment](polarized.md). This local operation can only decrease the optimal yield. It provides a lower bound on the original problem.
+Bob applies a fresh independent uniform permutation and forgets it. Even conditional on the original permutation, their composition is uniform. The local noise commutes with permutations, so the resulting state, **including Alice's reference**, is exactly the state in the [fully shuffled experiment](polarized.md). This local operation cannot increase the optimal yield. It provides a lower bound on the original problem.
 
 Take $`s=513/1000`$ and the nearest allowed spin $`j`$ to $`sn/2`$. The [multiplicity formula](polarized.md#how-alice-reaches-a-linear-spin) gives
 
@@ -149,8 +149,8 @@ At $`f=f_*`$ the strict margin needed by the probe protocol disappears. In fact 
 
 Failure of a probe test alone would leave open a better collective code. Two complementary arguments supply the actual upper bound.
 
-* [Shuffled Qubit Purity Threshold](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/main/science/routing.md) starts from the flat travelling marginal. It controls the polarization of a random complement while retaining the reference and pinned systems. The estimate uses the whole register to reach the radius $`s_*`$ at the precision needed for equality.
-* [Partial Shuffle Entanglement](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/routing.md) tests the effective channel in every direction. The worst direction is along $`z`$ at the relevant boundary. A separable comparison for the whole batch, including the cost of fixing the hidden pin count, bounds the distillable yield by a constant for $`f\le f_*`$.
+* [Shuffled Qubit Purity Threshold](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3759c2d5345c623b812692a3e9c602ce8ed8d14/science/routing.md) starts from the flat travelling marginal. It controls the polarization of a random complement while retaining the reference and pinned systems. The estimate uses the whole register to reach the radius $`s_*`$ at the precision needed for equality.
+* [Partial Shuffle Entanglement](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/fd8e32edc023a8e1f7290898e2054347d6e13f60/science/routing.md) tests the effective channel in every direction. The worst direction is along $`z`$ at the relevant boundary. A separable comparison for the whole batch, including the cost of fixing the hidden pin count, bounds the distillable yield by a constant for $`f\le f_*`$.
 
 At 45% even the looser radius $`3/4`$ gives $`L(0.45,3/4)=0.0091`$. Treating wrong arrivals as maximally mixed would ignore the very bias used by the second protocol. Conversely, deliberate reshuffling discards useful information above the boundary. Its own [fully shuffled upper bound](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/unflagged.md) stays constant even there.
 

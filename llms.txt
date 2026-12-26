@@ -18,7 +18,7 @@
 - [Polarized-spin recovery](science/polarized.md) derives the limiting two-level state at fixed local noise, shows why balancing matters and charges all failed projections.
 - [Shuffled Qubit Purity Threshold](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/unflagged.md) proves the matching arbitrary-encoder converse with all spin information available to Bob.
 - [Hidden routing](science/routing.md) proves the achievable constant and linear yields for a 20% clean budget. The boundary is about 48.0894% pinned. Equality has bounded yield.
-- [Polarization bound](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/main/science/routing.md) and [collective comparison](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/routing.md) supply the converse with the reference intact.
+- [Polarization bound](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3759c2d5345c623b812692a3e9c602ce8ed8d14/science/routing.md) and [collective comparison](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/fd8e32edc023a8e1f7290898e2054347d6e13f60/science/routing.md) supply the converse with the reference intact.
 
 ## Study or reproduce
 
