@@ -13,6 +13,11 @@
 - [Recovery](science/recovery.md) gives the two-level filter, acceptance, fidelity, rate accounting and both sequence criteria.
 - [Endpoint estimates](science/rates.md) proves continuity at zero mean and the ordered large-mean exponent.
 
+## Per-batch advice at fixed noise
+
+- [Exact addresses and coarse bins](science/addresses.md) compare a separate alphabet in each batch to no message. Keep every batch in the denominator.
+- [Arbitrary noisy messages](https://github.com/GoGoKo699/Entanglement-Matching-Metadata/blob/efb6857400ba59ce5a5223ba919915b17e5c8508/science/noisy.md) bounds the stochastic gain using permutation components.
+
 ## With a clean-slot budget
 
 - [Polarized-spin recovery](science/polarized.md) derives the limiting two-level state at fixed local noise, shows why balancing matters and charges all failed projections.

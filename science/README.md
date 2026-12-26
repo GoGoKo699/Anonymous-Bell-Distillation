@@ -35,6 +35,10 @@ The quantum yield equals the information in the **relative angle** left after ac
 
 In the last result set $`p_n=\lambda/n`$, take the large-size liminf or limsup, then let $`\lambda`$ grow. The natural logarithm of either yield divided by $`\lambda`$ tends to $`-(1/q-1)/2`$. This order does not give a uniform decay rate for every sequence of growing means.
 
+## Limited help at fixed noise
+
+For unencoded pairs with phase flips at $`1/8`$ and replacements at $`1/5`$, the [address comparison](addresses.md) gives an exponential bound without matching information. The same exponential order holds for balanced bins of one address with a square-root alphabet. Exact hits instead achieve order $`(K-1)/n`$ with $`2\le K\le n`$ possible labels per batch. The [matching converse](https://github.com/GoGoKo699/Entanglement-Matching-Metadata/blob/efb6857400ba59ce5a5223ba919915b17e5c8508/science/noisy.md) proves optimality in order even for stochastic messages.
+
 ## A clean input budget at fixed noise
 
 The [polarized spin protocol](polarized.md) changes the preparation. Alice can use up to $`r`$ clean zeros among $`n`$ travellers and apply a unitary on the travelling register. The phase flip and unflagged replacement probabilities are fixed at $`1/8`$ and $`1/5`$. For $`r/n\to\rho`$, the boundary is

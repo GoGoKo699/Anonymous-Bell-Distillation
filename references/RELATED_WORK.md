@@ -39,3 +39,7 @@ This comparison concerns the cited models and results. The distinctions do not e
 ## Repeated batches with hidden pins
 
 The [two protocols](../science/routing.md) use the same per-batch accounting as the fully shuffled problem. [Shuffled Qubit Purity Threshold](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3759c2d5345c623b812692a3e9c602ce8ed8d14/science/routing.md) bounds the polarization with the reference intact. [Partial Shuffle Entanglement](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/fd8e32edc023a8e1f7290898e2054347d6e13f60/science/routing.md) proves the upper bound under a fresh uniform hidden set and a hard clean-slot budget. Its earlier one-block guarantee under a minimum number of correct positions uses a different source model and success criterion.
+
+## Separate noisy matching messages
+
+The ideal matching law cited above allows joint helper coding. The [separate-alphabet result](https://github.com/GoGoKo699/Entanglement-Matching-Metadata/blob/efb6857400ba59ce5a5223ba919915b17e5c8508/science/noisy.md) in Entanglement Matching Metadata bounds an arbitrary stochastic label on a fresh noisy batch. It uses our [exponential transpose estimate](../science/addresses.md). The singlet representative comes from [the spin calculation](../science/basis.md). The use of replacement events to make mixed companions, the reserve comparison for bins and the constant-string lower bound concern the unencoded source at fixed noise. The recovery step uses the Bennett et al. recurrence and hashing protocols cited above.
