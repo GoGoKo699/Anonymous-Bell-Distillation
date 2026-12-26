@@ -4,6 +4,12 @@
 
 Alice and Bob receive $`n`$ Bell pairs. Bob's list is shuffled independently in every batch. Each of his qubits first suffers a phase flip with fixed probability $`(1-q)/2`$, where $`0\lt q\lt1`$, and then an unflagged replacement by the maximally mixed state with probability $`p_n`$. No corresponding slot numbers or error records survive.
 
+## What if a helper can name a few addresses?
+
+Keep every input pair unencoded. With phase flips at $`1/8`$, replacements at $`1/5`$ and a fresh uniform shuffle, a helper sees the permutation and has $`\lfloor\sqrt n\rfloor`$ messages per batch. The best two-way yield is **of order $`1/\sqrt n`$ ebits per supplied batch**. A helper can name one mate exactly on a small fraction of batches. Reporting a balanced bin of that mate every time gives only exponentially small yield, as does silence.
+
+The [address and bin comparison](science/addresses.md) accounts for every output qubit, including those outside the reported bin. [Entanglement Matching Metadata](https://github.com/GoGoKo699/Entanglement-Matching-Metadata) uses our bound on the unannounced state to [control every stochastic message](https://github.com/GoGoKo699/Entanglement-Matching-Metadata/blob/efb6857400ba59ce5a5223ba919915b17e5c8508/science/noisy.md). The helper gets no feedback and cannot pool budgets. The laboratories can process batches together.
+
 ## What changes if Alice can encode?
 
 With a phase-flip probability of $`1/8`$ and an unflagged replacement probability of $`1/5`$, the yield from unencoded Bell pairs vanishes. Let Alice replace some travelling halves by clean zeros and apply a joint unitary to the travellers. The critical clean fraction is then **14.759482%** (rounded), with vanishing yield at equality.

@@ -246,8 +246,8 @@ Also test a finite $`s=2/5`$ batch with a positive pooled minor and useful indiv
 
 **Target** With a 20% clean budget, show that reshuffling recovers the full-shuffle protocol at 45% pinned. For five pins among ten slots, derive the correct arrival probability 0.6. Then check the limiting probe example at 49% pinned. Balance the two mismatch populations and use a sum of error probabilities to justify recovering all probe lists jointly.
 
-**Role** Separate a constant number of ebits per batch from a linear yield. **Connection** Signal probes share one hidden permutation. Independence across batches at fixed size suffices for distillation. The full converse includes equality at the routing boundary.
+**Role** Separate a constant number of ebits per batch from a linear yield. **Connection** Signal probes share one hidden permutation. Independence across batches at fixed size suffices for distillation. The full converse includes equality at the routing boundary. In the separate unencoded model, explain why [an occasional exact address](../science/addresses.md) beats a bin and why the mixed companions in the proof cannot be read as flags.
 
-**Requires** M03, M05, M08, M24, M27, M29. **Sources** [Hidden pins and two protocols](../science/routing.md) · [Collective bound](../science/routing.md#why-the-boundary-includes-equality) · [Watrous §§6.2.2, 7.1][book]
+**Requires** M03, M05, M08, M24, M27, M29. **Sources** [Address example](README.md#eight-possible-places-for-one-partner) · [Hidden pins and two protocols](../science/routing.md) · [Collective bound](../science/routing.md#why-the-boundary-includes-equality) · [Watrous §§6.2.2, 7.1][book]
 
 [book]: https://cs.uwaterloo.ca/~watrous/TQI/

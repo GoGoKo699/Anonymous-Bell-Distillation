@@ -204,3 +204,9 @@ python -B verification/check_routing.py
 For ten travellers use two zeros and three Bell probes. Encode the other five Bell halves on the first 32 of the 35 weight-three words on seven sites in lexicographic order of the occupied positions. The single-site biases differ. Averaging the 30,240 choices of five pins and residual permutations gives correct arrival probability $`0.6`$ and conditional wrong-arrival bias $`1/9`$. The pair matrix agrees to $`10^{-14}`$ with the effective channel. Treating only the pinned positions as correct fails this check.
 
 At 49% pinned the script checks a finite packing with 400 travellers, 20 probes and weight 95 on the other 380 positions. It separately tests the **limiting** pair at bias 0.475. Its scaled transpose determinant is $`-0.01363844`$, and filtering gives success about 0.758294 and fidelity about 0.502776. These are checks of the proposed protocols. The upper bound for every encoder requires the [two companion proofs](../science/routing.md#why-the-boundary-includes-equality).
+
+## Exact addresses and coarse bins
+
+Run `python -B verification/check_bins.py`. The [direct checks](check_bins.py) build the noisy pair, enumerate the accepted bit and phase labels, and recover 0.0443829081 ebits per addressed pair. They also build the full four-pair bin states at widths one to three, test the constant-string projection through size four, and enumerate the marked reserve coupling at size fourteen.
+
+Before the extra phase noise, the scaled minimum eigenvalues of the hidden-channel partial transpose at seven and eight slots are −1/35 and zero. Giving away the full bin preimage without averaging Alice's other positions changes the state. The check detects that error. The [proof](../science/addresses.md) supplies the uniform tail and operator comparisons beyond these finite examples.
