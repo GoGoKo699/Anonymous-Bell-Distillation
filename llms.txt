@@ -17,11 +17,13 @@
 
 - [Polarized-spin recovery](science/polarized.md) derives the limiting two-level state at fixed local noise, shows why balancing matters and charges all failed projections.
 - [Shuffled Qubit Purity Threshold](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/unflagged.md) proves the matching arbitrary-encoder converse with all spin information available to Bob.
+- [Hidden routing](science/routing.md) proves the achievable constant and linear yields for a 20% clean budget. The boundary is about 48.0894% pinned. Equality has bounded yield.
+- [Polarization bound](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/main/science/routing.md) and [collective comparison](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/routing.md) supply the converse with the reference intact.
 
 ## Study or reproduce
 
 - [Learning](learning/README.md) connects Watrous to the proof through [30 questions](learning/MILESTONES.md).
 - [Attribution](references/RELATED_WORK.md) identifies the inherited facts and different access models. See [bibliography](references/references.bib).
-- [Checks](verification/README.md) explains how to run [the driver](verification/check.py), compare direct and compressed states and check limiting formulas.
+- [Checks](verification/README.md) explains how to run [the driver](verification/check.py), compare direct and compressed states and check limiting formulas. [Routing checks](verification/check_routing.py) enumerate hidden assignments and count recurrence losses.
 
 Count all input batches. Take many independent batches at each size before the size limit. The exponential slope takes a further limit in the mean. Keep the fixed positive mean optimum open. The protocol permits arbitrary local control and makes no claim of fast gate synthesis.

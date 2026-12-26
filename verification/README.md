@@ -190,3 +190,17 @@ e^{-|u-v|^2/2} e^{-i(9s/4)u\wedge v}.
 ```
 
 For $`u=(0.7,0.3)`$ and $`v=(-0.1,0.8)`$ the errors at $`n=10000`$ are below $`10^{-4}`$ for both tested fractions. Subtracting the cofactor instead of adding it would replace $`9/4`$ by $`1/4`$ and gives errors above 0.2. A three-point matrix has opposite least-eigenvalue signs at the two fractions. These tests check the phase convention on selected points. The uniform bound requires the full argument in the companion proof.
+
+## Hidden routing
+
+For the [two protocols with a 20% clean budget](../science/routing.md), run
+
+```sh
+python -B verification/check_routing.py
+```
+
+[The script](check_routing.py) enumerates all two-pin choices and residual permutations for four slots. Adding a uniform shuffle produces each final order exactly 12 times. It takes the existing limiting spin matrix at $`s=0.513`$, changes to the Bell basis and enumerates the label pairs accepted by each parity test. After eight rounds the survivor fraction is about $`4.487278\times10^{-5}`$ and hashing gives about $`2.015503\times10^{-5}`$ ebits per supplied batch.
+
+For ten travellers use two zeros and three Bell probes. Encode the other five Bell halves on the first 32 of the 35 weight-three words on seven sites in lexicographic order of the occupied positions. The single-site biases differ. Averaging the 30,240 choices of five pins and residual permutations gives correct arrival probability $`0.6`$ and conditional wrong-arrival bias $`1/9`$. The pair matrix agrees to $`10^{-14}`$ with the effective channel. Treating only the pinned positions as correct fails this check.
+
+At 49% pinned the script checks a finite packing with 400 travellers, 20 probes and weight 95 on the other 380 positions. It separately tests the **limiting** pair at bias 0.475. Its scaled transpose determinant is $`-0.01363844`$, and filtering gives success about 0.758294 and fidelity about 0.502776. These are checks of the proposed protocols. The upper bound for every encoder requires the [two companion proofs](../science/routing.md#why-the-boundary-includes-equality).

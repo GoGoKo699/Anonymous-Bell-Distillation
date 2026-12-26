@@ -10,6 +10,12 @@ With a phase-flip probability of $`1/8`$ and an unflagged replacement probabilit
 
 The [polarized-spin protocol](science/polarized.md) derives the spin probabilities and shows how two adjacent levels restore a positive rate. At spin $`n/4`$ it keeps about **69.96%** of supplied batches with limiting Bell fidelity **0.5222**. [Shuffled Qubit Purity Threshold](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold) proves the [preparation cost and converse](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/unflagged.md) for every encoder, even when Bob sorts by output spin.
 
+## When does keeping the slot order help?
+
+Keep the same noise and allow one clean zero per five travellers. A fresh hidden set of positions stays fixed, and the rest are uniformly shuffled. With **45% pinned**, a deliberate second shuffle already gives the optimal order of growth, a positive constant in ebits per batch. With **49% pinned**, leaving some Bell pairs untouched and biasing the remaining travellers toward zero gives a linear yield.
+
+The [two protocols](science/routing.md) meet at a boundary of about **48.0894%**. The yield stays bounded at the exact boundary. [Shuffled Qubit Purity Threshold](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/main/science/routing.md) controls the polarization available to any encoder. [Partial Shuffle Entanglement](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/routing.md) bounds the whole delivered batch even when the laboratories use all the slot information.
+
 ## Without an encoder, the expected replacement count decides survival
 
 Write $`D_n`$ for distillable ebits **per supplied batch** using local operations and two-way classical communication. Take the limit of many independent batches at each size before increasing the size.
@@ -45,6 +51,7 @@ python -B verification/check.py
 python -B verification/direct_check.py
 python -B verification/finite_check.py
 python -B verification/audit.py
+python -B verification/check_routing.py
 ```
 
 ## Purpose and contact

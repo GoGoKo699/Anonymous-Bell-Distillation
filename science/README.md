@@ -45,6 +45,10 @@ The [polarized spin protocol](polarized.md) changes the preparation. Alice can u
 
 The yield tends to zero through equality. Above the boundary Alice can encode a Bell qubit in the top two levels of an equatorial spin with $`2j/n\to s\gt4/9`$. Bob projects onto the top two levels of his measured spin. A local filter makes the Bell fidelity strictly greater than one half. The [companion converse](https://github.com/GoGoKo699/Shuffled-Qubit-Purity-Threshold/blob/d3513cf99bd541751ed1243ccc8e061615f060c9/science/unflagged.md) covers arbitrary encoders and all of Bob's output spins.
 
+## When a hidden subset stays in place
+
+At this same noise and a clean budget of $`\lfloor n/5\rfloor`$, pin a fresh hidden uniform set of $`\lceil fn\rceil`$ slots and permute the rest uniformly. The [routing proof](routing.md) gives a constant yield by deliberate reshuffling and a linear yield using separate Bell probes above $`f_*\approx0.4808940482`$. The [bound for arbitrary encoders](routing.md#why-the-boundary-includes-equality) keeps the optimal yield bounded for fixed $`f\le f_*`$. All rates still count supplied batches.
+
 ## Boundaries of the unencoded result
 
 The phase error probability stays strictly between zero and one half. At one half the individual links are separable. At zero phase and replacement noise the known pure-pair result grows logarithmically with size. The present proof relies on summability at fixed $`q\lt1`$. A matching reused across batches, a channel optimized over encoded inputs, or a detector delivering only classical histograms would change the problem.
